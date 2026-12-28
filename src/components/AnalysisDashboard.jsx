@@ -62,7 +62,7 @@ function DonutChart({ segments, centerValue, centerLabel }) {
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
         <span className="text-[10px] font-semibold uppercase tracking-wider text-stone-500">{centerLabel}</span>
-        <span className="font-mono text-sm font-bold text-[#38241B] mt-0.5">{centerValue}</span>
+        <span className="font-mono text-sm font-semibold text-[#1F1B16] mt-0.5">{centerValue}</span>
       </div>
     </div>
   );
@@ -124,11 +124,11 @@ export default function AnalysisDashboard({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-amber-300 bg-gradient-to-r from-[#38241B] via-[#4A3024] to-[#5C3B2B] p-5 sm:p-6 text-white shadow-md">
+      <div className="rounded-2xl border border-amber-300 bg-[#38241B] px-5 py-4 text-white">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#FFC928] px-2.5 py-0.5 text-[11px] font-bold text-[#38241B]">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#FFC928] px-2.5 py-0.5 text-[11px] font-semibold text-[#1F1B16]">
                 <Sparkles className="h-3 w-3" /> {activePeriod.label} Payroll Overview
               </span>
               <span className="rounded-full bg-white/15 border border-white/20 px-2.5 py-0.5 text-[11px] font-medium text-amber-100">
@@ -149,13 +149,13 @@ export default function AnalysisDashboard({
                 <span className="font-mono font-bold text-[#FFC928]">{paidPct}%</span>
               </div>
               <div className="h-2 w-full rounded-full bg-white/20 overflow-hidden">
-                <div className="h-full rounded-full bg-[#FFC928] transition-all" style={{ width: `${paidPct}%` }} />
+                <div className="h-full rounded-full bg-[#FFC928] transition-colors" style={{ width: `${paidPct}%` }} />
               </div>
               <p className="mt-1 text-[10px] text-amber-100/75">{totals.paidCount} of {scopedEmployees.length} staff marked paid</p>
             </div>
             <div className="flex gap-2">
               {canRunPayroll && (
-                <button onClick={onRunPayroll} className="rounded-xl bg-[#FFC928] hover:bg-[#F5BC18] px-4 py-2.5 text-xs font-bold text-[#38241B] shadow-sm">
+                <button onClick={onRunPayroll} className="rounded-xl bg-[#FFC928] hover:bg-[#F5BC18] px-4 py-2.5 text-xs font-semibold text-[#1F1B16] shadow-sm">
                   Run Snapshot
                 </button>
               )}
@@ -168,43 +168,43 @@ export default function AnalysisDashboard({
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-        <div className="rounded-xl border border-amber-200 bg-white p-4 shadow-sm border-l-4 border-l-[#FFC928]">
+        <div className="rounded-xl border border-amber-200 bg-white p-4 shadow-sm border-stone-200">
           <div className="flex items-center justify-between">
             <p className="text-xs font-semibold text-stone-500">Gross Earnings</p>
             <span className="rounded-lg bg-[#FFF5D6] p-1.5 text-[#38241B]"><Wallet className="h-4 w-4" /></span>
           </div>
-          <p className="mt-2 font-mono text-2xl font-bold text-[#38241B]">{fmt(totals.gross)} <span className="text-xs font-normal text-stone-500">MMK</span></p>
+          <p className="mt-2 font-mono text-2xl font-semibold text-[#1F1B16]">{fmt(totals.gross)} <span className="text-xs font-normal text-stone-500">MMK</span></p>
           <p className="mt-1 text-[11px] text-stone-500">Earned Basic: <span className="font-mono font-semibold text-[#38241B]">{fmt(totals.basic)}</span></p>
         </div>
 
-        <div className="rounded-xl border border-orange-200 bg-white p-4 shadow-sm border-l-4 border-l-[#EA580C]">
+        <div className="rounded-xl border border-orange-200 bg-white p-4 shadow-sm border-stone-200">
           <div className="flex items-center justify-between">
             <p className="text-xs font-semibold text-stone-500">Overtime Payout</p>
             <span className="rounded-lg bg-orange-50 p-1.5 text-[#EA580C]"><Clock className="h-4 w-4" /></span>
           </div>
-          <p className="mt-2 font-mono text-2xl font-bold text-[#38241B]">{fmt(totals.ot)} <span className="text-xs font-normal text-stone-500">MMK</span></p>
+          <p className="mt-2 font-mono text-2xl font-semibold text-[#1F1B16]">{fmt(totals.ot)} <span className="text-xs font-normal text-stone-500">MMK</span></p>
           <p className="mt-1 text-[11px] text-stone-500"><span className="font-mono font-semibold text-[#EA580C]">{totalOtHours} hrs</span> hourly OT · <span className="font-mono font-semibold">{totalSunDays}</span> Sunday OT days</p>
         </div>
 
-        <div className="rounded-xl border border-emerald-200 bg-white p-4 shadow-sm border-l-4 border-l-[#10B981]">
+        <div className="rounded-xl border border-emerald-200 bg-white p-4 shadow-sm border-stone-200">
           <div className="flex items-center justify-between">
             <p className="text-xs font-semibold text-stone-500">Sales &amp; KPI Bonuses</p>
             <span className="rounded-lg bg-emerald-50 p-1.5 text-[#10B981]"><Award className="h-4 w-4" /></span>
           </div>
-          <p className="mt-2 font-mono text-2xl font-bold text-[#38241B]">{fmt(totals.sales + totals.kpi)} <span className="text-xs font-normal text-stone-500">MMK</span></p>
+          <p className="mt-2 font-mono text-2xl font-semibold text-[#1F1B16]">{fmt(totals.sales + totals.kpi)} <span className="text-xs font-normal text-stone-500">MMK</span></p>
           <p className="mt-1 text-[11px] text-stone-500">Sales <span className="font-mono font-semibold text-emerald-700">{fmt(totals.sales)}</span> · KPI <span className="font-mono font-semibold">{fmt(totals.kpi)}</span> (Avg {avgKpiPct}%)</p>
         </div>
 
-        <div className="rounded-xl border border-sky-200 bg-white p-4 shadow-sm border-l-4 border-l-[#0EA5E9]">
+        <div className="rounded-xl border border-sky-200 bg-white p-4 shadow-sm border-stone-200">
           <div className="flex items-center justify-between">
             <p className="text-xs font-semibold text-stone-500">Attendance Incentives</p>
             <span className="rounded-lg bg-sky-50 p-1.5 text-[#0EA5E9]"><CheckCircle2 className="h-4 w-4" /></span>
           </div>
-          <p className="mt-2 font-mono text-2xl font-bold text-[#38241B]">{fmt(totals.incentives)} <span className="text-xs font-normal text-stone-500">MMK</span></p>
+          <p className="mt-2 font-mono text-2xl font-semibold text-[#1F1B16]">{fmt(totals.incentives)} <span className="text-xs font-normal text-stone-500">MMK</span></p>
           <p className="mt-1 text-[11px] text-stone-500">No-Leave &amp; On-Time rewards · {totalLates} late / {totalLeaves} leave days</p>
         </div>
 
-        <div className="rounded-xl border border-red-200 bg-white p-4 shadow-sm border-l-4 border-l-[#E53935]">
+        <div className="rounded-xl border border-red-200 bg-white p-4 shadow-sm border-stone-200">
           <div className="flex items-center justify-between">
             <p className="text-xs font-semibold text-stone-500">Total Deductions</p>
             <span className="rounded-lg bg-red-50 p-1.5 text-[#E53935]"><AlertCircle className="h-4 w-4" /></span>
@@ -213,12 +213,12 @@ export default function AnalysisDashboard({
           <p className="mt-1 text-[11px] text-stone-500">Salary advances, late minutes &amp; manual deductions</p>
         </div>
 
-        <div className="rounded-xl border border-amber-300 bg-[#FFF5D6]/70 p-4 shadow-sm border-l-4 border-l-[#38241B]">
+        <div className="rounded-xl border border-amber-300 bg-[#FFF5D6]/70 p-4 shadow-sm border-stone-200">
           <div className="flex items-center justify-between">
             <p className="text-xs font-semibold text-[#38241B]">Avg Net per Employee</p>
             <span className="rounded-lg bg-white p-1.5 text-[#38241B]"><Banknote className="h-4 w-4" /></span>
           </div>
-          <p className="mt-2 font-mono text-2xl font-bold text-[#38241B]">{fmt(avgNet)} <span className="text-xs font-normal text-[#38241B]/70">MMK</span></p>
+          <p className="mt-2 font-mono text-2xl font-semibold text-[#1F1B16]">{fmt(avgNet)} <span className="text-xs font-normal text-[#38241B]/70">MMK</span></p>
           <p className="mt-1 text-[11px] text-[#38241B]/75">{activePeriod.runs?.length || 0} saved payroll snapshot(s) in {activePeriod.label}</p>
         </div>
       </div>
@@ -227,7 +227,7 @@ export default function AnalysisDashboard({
         <div className="lg:col-span-5 rounded-2xl border border-amber-200 bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-sm font-bold text-[#38241B]">Payroll Cost Composition</h3>
+              <h3 className="text-sm font-semibold text-[#1F1B16]">Payroll Cost Composition</h3>
               <p className="text-[11px] text-stone-500">Share of gross earnings by component</p>
             </div>
             <span className="rounded-full bg-[#FFF5D6] border border-amber-200 px-2.5 py-0.5 text-[10px] font-semibold text-[#38241B]">Gross Mix</span>
@@ -254,7 +254,7 @@ export default function AnalysisDashboard({
         <div className="lg:col-span-7 rounded-2xl border border-amber-200 bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-sm font-bold text-[#38241B]">Branch Payroll &amp; Bonus Distribution</h3>
+              <h3 className="text-sm font-semibold text-[#1F1B16]">Branch Payroll &amp; Bonus Distribution</h3>
               <p className="text-[11px] text-stone-500">Basic vs. OT &amp; Bonuses across branches</p>
             </div>
             <button onClick={() => onNavigate('reports')} className="text-xs font-semibold text-[#F59E0B] hover:underline">Branch Report →</button>
@@ -274,7 +274,7 @@ export default function AnalysisDashboard({
                       <span className="text-stone-500">{b.staff} staff</span>
                     </div>
                     <div className="font-mono">
-                      <span className="font-bold text-[#38241B]">{fmt(b.net)} MMK</span>
+                      <span className="font-semibold text-[#1F1B16]">{fmt(b.net)} MMK</span>
                       <span className="ml-1.5 text-stone-500">({sharePct}%)</span>
                     </div>
                   </div>
@@ -300,7 +300,7 @@ export default function AnalysisDashboard({
             <div className="flex items-center gap-2">
               <span className="rounded-lg bg-emerald-100 p-1.5 text-emerald-700"><TrendingUp className="h-4 w-4" /></span>
               <div>
-                <h3 className="text-sm font-bold text-[#38241B]">Outlet Sales Target vs. Actual</h3>
+                <h3 className="text-sm font-semibold text-[#1F1B16]">Outlet Sales Target vs. Actual</h3>
                 <p className="text-[11px] text-stone-500">Over-target achievement driving sales bonuses</p>
               </div>
             </div>
@@ -339,7 +339,7 @@ export default function AnalysisDashboard({
               <div className="flex items-center gap-2">
                 <span className="rounded-lg bg-orange-100 p-1.5 text-[#EA580C]"><Flame className="h-4 w-4" /></span>
                 <div>
-                  <h3 className="text-sm font-bold text-[#38241B]">Top Overtime Contributors</h3>
+                  <h3 className="text-sm font-semibold text-[#1F1B16]">Top Overtime Contributors</h3>
                   <p className="text-[11px] text-stone-500">Hourly OT (2x/3x) + Sunday OT (1.5x)</p>
                 </div>
               </div>
@@ -366,7 +366,7 @@ export default function AnalysisDashboard({
             <div className="flex items-center gap-2 mb-3">
               <span className="rounded-lg bg-[#FFF5D6] p-1.5 text-[#38241B]"><Building2 className="h-4 w-4" /></span>
               <div>
-                <h3 className="text-sm font-bold text-[#38241B]">Department Cost Summary</h3>
+                <h3 className="text-sm font-semibold text-[#1F1B16]">Department Cost Summary</h3>
                 <p className="text-[11px] text-stone-500">Headcount and net payroll by department</p>
               </div>
             </div>
@@ -377,7 +377,7 @@ export default function AnalysisDashboard({
                     <span className="font-semibold text-[#38241B] truncate">{d.dept}</span>
                     <span className="inline-flex items-center gap-1 rounded bg-white border border-amber-200 px-1.5 py-0.5 text-[10px] font-semibold text-stone-600"><Users className="h-3 w-3" /> {d.staff}</span>
                   </div>
-                  <p className="mt-1.5 font-mono text-sm font-bold text-[#38241B]">{fmt(d.net)} MMK</p>
+                  <p className="mt-1.5 font-mono text-sm font-semibold text-[#1F1B16]">{fmt(d.net)} MMK</p>
                   <p className="text-[10px] text-stone-500 font-mono mt-0.5">OT {fmt(d.ot)} · KPI {fmt(d.kpi)}</p>
                 </div>
               ))}
@@ -389,7 +389,7 @@ export default function AnalysisDashboard({
       <div className="rounded-2xl border border-amber-200 bg-white p-5 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
-            <h3 className="text-sm font-bold text-[#38241B]">Employee Payroll Highlights</h3>
+            <h3 className="text-sm font-semibold text-[#1F1B16]">Employee Payroll Highlights</h3>
             <p className="text-[11px] text-stone-500">Quick overview with one-click bilingual payslip preview</p>
           </div>
           <button onClick={() => onNavigate('payroll')} className="text-xs font-semibold text-[#F59E0B] hover:underline">View all {scopedEmployees.length} staff →</button>
@@ -413,13 +413,13 @@ export default function AnalysisDashboard({
                 const style = getBranchStyle(emp.branch);
                 return (
                   <tr key={emp.id} className="hover:bg-[#FFF5D6]/35 transition-colors">
-                    <td className="px-3 py-2.5 font-mono font-bold text-[#38241B]">{emp.empIdCode}</td>
+                    <td className="px-3 py-2.5 font-mono font-semibold text-[#1F1B16]">{emp.empIdCode}</td>
                     <td className="px-3 py-2.5"><p className="font-semibold text-[#38241B]">{emp.name}</p><p className="text-[11px] text-stone-500">{emp.position}</p></td>
                     <td className="px-3 py-2.5"><span className={`rounded-md border px-2 py-0.5 text-[10px] font-bold ${style.soft}`}>{emp.branch}</span></td>
                     <td className="px-3 py-2.5 text-right font-mono">{fmt(calc.earnedBasic)}</td>
                     <td className="px-3 py-2.5 text-right font-mono text-[#EA580C]">{fmt(calc.totalOtPay)}</td>
                     <td className="px-3 py-2.5 text-right font-mono text-emerald-700">{fmt(calc.salesPay + calc.skillPay)}</td>
-                    <td className="px-3 py-2.5 text-right font-mono font-bold text-[#38241B]">{fmt(calc.net)}</td>
+                    <td className="px-3 py-2.5 text-right font-mono font-semibold text-[#1F1B16]">{fmt(calc.net)}</td>
                     <td className="px-3 py-2.5 text-right">
                       <button onClick={() => onOpenPayslip(emp)} className="inline-flex items-center gap-1 rounded-md border border-amber-300 bg-[#FFF5D6] px-2.5 py-1 text-[11px] font-semibold text-[#38241B] hover:bg-[#FFC928]">
                         <Printer className="h-3 w-3" /> Payslip

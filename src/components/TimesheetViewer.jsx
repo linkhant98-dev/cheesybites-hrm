@@ -94,10 +94,10 @@ export default function TimesheetViewer({ activePeriod, scopedEmployees, onNavig
     <div className="space-y-5">
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
         <div className="rounded-xl border border-amber-300 bg-[#FFF5D6]/80 p-3.5"><p className="text-[11px] font-semibold text-[#38241B]/75">Staff Shown</p><p className="mt-1 font-mono text-xl font-bold text-[#38241B]">{filteredRows.length}</p></div>
-        <div className="rounded-xl border border-emerald-200 border-l-4 border-l-[#10B981] bg-white p-3.5"><p className="text-[11px] font-semibold text-stone-500">Total Come Days</p><p className="mt-1 font-mono text-xl font-bold text-emerald-700">{summary.come}</p></div>
-        <div className="rounded-xl border border-red-200 border-l-4 border-l-[#E53935] bg-white p-3.5"><p className="text-[11px] font-semibold text-stone-500">Weekday Off Days</p><p className="mt-1 font-mono text-xl font-bold text-[#E53935]">{summary.off}</p></div>
-        <div className="rounded-xl border border-amber-200 border-l-4 border-l-[#FFC928] bg-white p-3.5"><p className="text-[11px] font-semibold text-stone-500">Sunday OT Come</p><p className="mt-1 font-mono text-xl font-bold text-[#38241B]">{summary.sun}</p></div>
-        <div className="rounded-xl border border-orange-200 border-l-4 border-l-[#EA580C] bg-white p-3.5"><p className="text-[11px] font-semibold text-stone-500">Late Check-ins</p><p className="mt-1 font-mono text-xl font-bold text-[#EA580C]">{summary.late}</p></div>
+        <div className="rounded-xl border border-emerald-200  bg-white p-3.5"><p className="text-[11px] font-semibold text-stone-500">Total Come Days</p><p className="mt-1 font-mono text-xl font-bold text-emerald-700">{summary.come}</p></div>
+        <div className="rounded-xl border border-red-200  bg-white p-3.5"><p className="text-[11px] font-semibold text-stone-500">Weekday Off Days</p><p className="mt-1 font-mono text-xl font-bold text-[#E53935]">{summary.off}</p></div>
+        <div className="rounded-xl border border-amber-200  bg-white p-3.5"><p className="text-[11px] font-semibold text-stone-500">Sunday OT Come</p><p className="mt-1 font-mono text-xl font-bold text-[#38241B]">{summary.sun}</p></div>
+        <div className="rounded-xl border border-orange-200  bg-white p-3.5"><p className="text-[11px] font-semibold text-stone-500">Late Check-ins</p><p className="mt-1 font-mono text-xl font-bold text-[#EA580C]">{summary.late}</p></div>
       </div>
 
       <div className="rounded-xl border border-amber-200 bg-white p-4 space-y-3">
@@ -105,7 +105,7 @@ export default function TimesheetViewer({ activePeriod, scopedEmployees, onNavig
           <div className="flex flex-wrap items-center gap-2">
             <div className="relative">
               <Search className="h-3.5 w-3.5 text-stone-400 absolute left-2.5 top-2.5" />
-              <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search staff or ID..." className="rounded-lg border border-stone-300 pl-8 pr-3 py-1.5 text-xs focus:border-[#F59E0B] focus:outline-none" />
+              <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search" className="rounded-lg border border-stone-300 pl-8 pr-3 py-1.5 text-xs focus:border-[#F59E0B] focus:outline-none" />
             </div>
             <select value={branchFilter} onChange={(e) => setBranchFilter(e.target.value)} className="rounded-lg border border-stone-300 px-2.5 py-1.5 text-xs">
               {branches.map((b) => <option key={b} value={b}>{b === 'ALL' ? 'All Branches' : `Branch ${b}`}</option>)}
@@ -155,7 +155,7 @@ export default function TimesheetViewer({ activePeriod, scopedEmployees, onNavig
                 <th className="sticky left-0 z-10 bg-[#FFF5D6] border-b border-r border-amber-200 px-3 py-2.5 text-left min-w-[180px]">Staff ({activePeriod.label})</th>
                 {days.map((d) => {
                   const sun = isSundayDay(activePeriod.key, d);
-                  return <th key={d} className={`border-b border-r border-amber-200/70 px-1 py-2 text-center min-w-[38px] ${sun ? 'bg-amber-200/70 font-bold' : ''}`}><div>{d}</div>{sun && <div className="text-[9px]">SUN</div>}</th>;
+                  return <th key={d} className={`border-b border-r border-amber-200/70 px-1 py-2 text-center min-w-[38px] ${sun ? 'bg-amber-200/70 font-bold' : ''}`}><div>{d}</div>{sun && <div className="text-[9px]">Sun</div>}</th>;
                 })}
                 <th className="border-b border-l border-amber-200 px-2 py-2 text-center bg-emerald-50 text-emerald-900">Come</th>
                 <th className="border-b border-amber-200 px-2 py-2 text-center bg-rose-50 text-[#E53935]">Off</th>
@@ -174,7 +174,7 @@ export default function TimesheetViewer({ activePeriod, scopedEmployees, onNavig
                     <p className="truncate font-medium text-[#38241B] max-w-[155px]">{r.emp.name}</p>
                   </td>
                   {r.dayCells.map((cell) => {
-                    let cls = 'bg-rose-50/70 text-rose-400 hover:bg-rose-100', label = 'OFF';
+                    let cls = 'bg-rose-50/70 text-rose-400 hover:bg-rose-100', label = 'Off';
                     if (cell.status === 'COME') { cls = 'bg-emerald-100 text-emerald-900 font-semibold hover:bg-emerald-200'; label = cell.times[0]; }
                     else if (cell.status === 'LATE') { cls = 'bg-orange-100 text-orange-900 font-semibold hover:bg-orange-200'; label = cell.times[0]; }
                     else if (cell.status === 'SUN_COME') { cls = 'bg-[#FFC928] text-[#38241B] font-bold hover:bg-[#F5BC18]'; label = cell.times[0]; }
