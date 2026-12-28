@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: cheesy_bites_pg
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-cheesy_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cheesy_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-cheesy_bites_payroll}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/001_schema.sql:/docker-entrypoint-initdb.d/001_schema.sql:ro
+      - ./database/002_seed_cheesy_bites.sql:/docker-entrypoint-initdb.d/002_seed_cheesy_bites.sql:ro
+
+volumes:
+  pgdata:
