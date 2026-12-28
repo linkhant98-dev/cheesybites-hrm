@@ -5,7 +5,7 @@ const {
   evaluateDailyAttendance,
   calculateHalfSplitIncentive,
   calculateEmployeePayroll,
-} = require('../src/domain/payrollEngine');
+} = require('../domain/payrollEngine');
 
 test('BR-01: extractPunchTimes parses single, newline, and concatenated ZKTeco punches', () => {
   assert.deepEqual(extractPunchTimes('08:09'), ['08:09']);

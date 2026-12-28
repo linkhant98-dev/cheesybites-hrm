@@ -4,7 +4,7 @@ const path = require('path');
 const { pool } = require('./pool');
 
 async function migrate() {
-  const sqlPath = path.resolve(__dirname, '../../../database/cheesy_bites_payroll_postgres.sql');
+  const sqlPath = path.resolve(__dirname, '../../database/cheesy_bites_payroll_postgres.sql');
   const sql = fs.readFileSync(sqlPath, 'utf8');
   console.log('Applying PostgreSQL schema & seed from:', sqlPath);
   await pool.query(sql);
