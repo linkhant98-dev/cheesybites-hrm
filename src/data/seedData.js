@@ -12,25 +12,25 @@ export const REAL_NOV_PUNCHES = {
 };
 
 export const INITIAL_EMPLOYEES = [
-  { id: 1, empIdCode: 'CB-001', code: 'app', name: 'Aye Pwint Phyu', position: 'Customer Deal Manager', dept: 'Management', branch: 'HQ', shift: '09:00–18:00', machineCode: 'app (ID 14)', kpay: '', paid: false, basic: 500000, noLeaveBase: 100000, onTimeBase: 50000, salesBase: 0, otMult: 3, sunMult: 1.5, fixedOnly: false, isKitchenSheet3: false,
+  { id: 1, empIdCode: 'CB-001', code: 'app', name: 'Aye Pwint Phyu', position: 'Customer Deal Manager', dept: 'Management', branch: 'HQ', shift: '09:00–18:00', machineCode: 'app (ID 14)', kpay: '', paid: false, basic: 500000, noLeaveBase: 100000, onTimeBase: 50000, salesBase: 0, otMult: 3, sunMult: 1.5, fixedOnly: false,
     att: { workDays: 7, late1: 2, late2: 0, lateMins: 0, leave1: 0, leave2: 0, otHours: 16.4167, sunDays: 0 }, sales: null, advance: 280000,
     kpis: [
       { code: 'MGR_WHOLESALE', title: 'Wholesale/Franchise Order & Stock Accuracy', titleMy: 'Wholesale/Franchise အော်ဒါပို့မှန်ကန်မှု/ဘောက်ချာစာရင်းမှန်ကန်မှု/ပစ္စည်းအဝင်ထွက်စာရင်းပြုစုမှု', max: 100000, pct: 80 },
       { code: 'MGR_LEADERSHIP', title: 'Independent Leadership & Store Supervision', titleMy: 'ခေါင်းဆောင်တယောက်အနေဖြင့် စီမံခန့်ခွဲနိုင်မှု၊ ဆိုင်လိုအပ်ချက်များစစ်ဆေးဆောင်ရွက်နိုင်မှု', max: 100000, pct: 80 }
     ]
   },
-  { id: 2, empIdCode: 'CB-002', code: 'apz', name: 'Aung Phyo Zaw', position: 'Operation Manager', dept: 'Management', branch: 'HQ', shift: '09:00–18:00', machineCode: 'apZ (ID 2)', kpay: '', paid: false, basic: 500000, noLeaveBase: 50000, onTimeBase: 50000, salesBase: 0, otMult: 3, sunMult: 1.5, fixedOnly: false, isKitchenSheet3: false,
+  { id: 2, empIdCode: 'CB-002', code: 'apz', name: 'Aung Phyo Zaw', position: 'Operation Manager', dept: 'Management', branch: 'HQ', shift: '09:00–18:00', machineCode: 'apZ (ID 2)', kpay: '', paid: false, basic: 500000, noLeaveBase: 50000, onTimeBase: 50000, salesBase: 0, otMult: 3, sunMult: 1.5, fixedOnly: false,
     att: { workDays: 0, late1: 0, late2: 0, lateMins: 0, leave1: 0, leave2: 0, otHours: 0, sunDays: 0 }, sales: null, advance: 0,
     kpis: [
       { code: 'MGR_LEADERSHIP', title: 'Independent Leadership & Store Supervision', titleMy: 'ခေါင်းဆောင်တယောက်အနေဖြင့် စီမံခန့်ခွဲနိုင်မှု၊ ဆိုင်လိုအပ်ချက်များစစ်ဆေးဆောင်ရွက်နိုင်မှု', max: 150000, pct: 0 },
       { code: 'MGR_FINANCE_OPS', title: 'Accounting Accuracy & Ops Problem Solving', titleMy: 'စာရင်းတိကျမှု၊ အချိန်မှီစာရင်းစစ်ဆေးနိုင်မှု/ဆိုင်၏ operation တွင် ပါဝင်ဖြေရှင်းနိုင်မှု', max: 150000, pct: 0 }
     ]
   },
-  { id: 3, empIdCode: 'CB-003', code: 'amw', name: 'Aung Myo Win', position: 'Driver', dept: 'Logistics', branch: 'HQ', shift: '09:00–18:00', machineCode: 'amW (ID 24)', kpay: '', paid: false, basic: 500000, noLeaveBase: 80000, onTimeBase: 50000, salesBase: 0, otMult: 2, sunMult: 1.5, fixedOnly: false, isKitchenSheet3: false,
+  { id: 3, empIdCode: 'CB-003', code: 'amw', name: 'Aung Myo Win', position: 'Driver', dept: 'Logistics', branch: 'HQ', shift: '09:00–18:00', machineCode: 'amW (ID 24)', kpay: '', paid: false, basic: 500000, noLeaveBase: 80000, onTimeBase: 50000, salesBase: 0, otMult: 2, sunMult: 1.5, fixedOnly: false,
     att: { workDays: 25, late1: 0, late2: 0, lateMins: 0, leave1: 0, leave2: 0, otHours: 45.5, sunDays: 1 }, sales: null, advance: 0,
     kpis: [{ code: 'DRV_OPS_SUPPORT', title: 'Store Operations Cooperation & Support', titleMy: 'ဆိုင်၏ operation တွင် မိမိနိုင်ရာဘက်မှ ဝိုင်းဝန်းကူညီဆောင်ရွက်မှု/ပူးပေါင်းဆောင်ရွက်မှု', max: 50000, pct: 95 }]
   },
-  { id: 4, empIdCode: 'CB-004', code: 'mzk', name: 'May Zin Ko', position: 'Food Maker-1', dept: 'Food Production', branch: 'HQ', shift: '09:00–18:00', machineCode: 'mzK (ID 15)', kpay: '', paid: false, basic: 350000, noLeaveBase: 50000, onTimeBase: 50000, salesBase: 0, otMult: 3, sunMult: 1.5, fixedOnly: false, isKitchenSheet3: false,
+  { id: 4, empIdCode: 'CB-004', code: 'mzk', name: 'May Zin Ko', position: 'Food Maker-1', dept: 'Food Production', branch: 'HQ', shift: '09:00–18:00', machineCode: 'mzK (ID 15)', kpay: '', paid: false, basic: 350000, noLeaveBase: 50000, onTimeBase: 50000, salesBase: 0, otMult: 3, sunMult: 1.5, fixedOnly: false,
     att: { workDays: 25, late1: 0, late2: 0, lateMins: 0, leave1: 0, leave2: 0, otHours: 30.3333, sunDays: 1 }, sales: null, advance: 0,
     kpis: [
       { code: 'FM_OUTPUT', title: 'Production Output Target (Corndog/Cheese Ball)', titleMy: 'ပျှမ်းမျှမုန့်အရေတွက်ပြီးအောင်လုပ်နိုင်ခြင်း (corndog/cheese ball)', max: 80000, pct: 100 },
@@ -38,7 +38,7 @@ export const INITIAL_EMPLOYEES = [
       { code: 'FM_QUALITY', title: 'Size Accuracy & Zero Packaging Error', titleMy: 'မုန့် size မှန်ကန်ပြီး error မရှိခြင်း/မုန့်ထုပ်အရည်အသွေးမှန်ကန်ခြင်း', max: 50000, pct: 90 }
     ]
   },
-  { id: 5, empIdCode: 'CB-005', code: 'cssh', name: 'Saw Su Su Htwe', position: 'Food Maker-2', dept: 'Food Production', branch: 'HQ', shift: '09:00–18:00', machineCode: 'sssh (ID 3)', kpay: '', paid: false, basic: 350000, noLeaveBase: 50000, onTimeBase: 50000, salesBase: 0, otMult: 3, sunMult: 1.5, fixedOnly: false, isKitchenSheet3: false,
+  { id: 5, empIdCode: 'CB-005', code: 'cssh', name: 'Saw Su Su Htwe', position: 'Food Maker-2', dept: 'Food Production', branch: 'HQ', shift: '09:00–18:00', machineCode: 'sssh (ID 3)', kpay: '', paid: false, basic: 350000, noLeaveBase: 50000, onTimeBase: 50000, salesBase: 0, otMult: 3, sunMult: 1.5, fixedOnly: false,
     att: { workDays: 25, late1: 0, late2: 0, lateMins: 0, leave1: 0, leave2: 0, otHours: 32.3333, sunDays: 1 }, sales: null, advance: 100000,
     kpis: [
       { code: 'FM_OUTPUT', title: 'Production Output Target (Corndog/Cheese Ball)', titleMy: 'ပျှမ်းမျှမုန့်အရေတွက်ပြီးအောင်လုပ်နိုင်ခြင်း (corndog/cheese ball)', max: 80000, pct: 100 },
@@ -46,7 +46,7 @@ export const INITIAL_EMPLOYEES = [
       { code: 'FM_QUALITY', title: 'Size Accuracy & Zero Packaging Error', titleMy: 'မုန့် size မှန်ကန်ပြီး error မရှိခြင်း/မုန့်ထုပ်အရည်အသွေးမှန်ကန်ခြင်း', max: 50000, pct: 90 }
     ]
   },
-  { id: 6, empIdCode: 'CB-006', code: 'ss', name: 'Swe Swe', position: 'Food Maker-4', dept: 'Food Production', branch: 'HQ', shift: '09:00–18:00', machineCode: 'ss (ID 36)', kpay: '', paid: false, basic: 320000, noLeaveBase: 40000, onTimeBase: 40000, salesBase: 0, otMult: 2, sunMult: 1.5, fixedOnly: false, isKitchenSheet3: false,
+  { id: 6, empIdCode: 'CB-006', code: 'ss', name: 'Swe Swe', position: 'Food Maker-4', dept: 'Food Production', branch: 'HQ', shift: '09:00–18:00', machineCode: 'ss (ID 36)', kpay: '', paid: false, basic: 320000, noLeaveBase: 40000, onTimeBase: 40000, salesBase: 0, otMult: 2, sunMult: 1.5, fixedOnly: false,
     att: { workDays: 25, late1: 0, late2: 0, lateMins: 0, leave1: 0, leave2: 0, otHours: 13.5833, sunDays: 1 }, sales: null, advance: 200000,
     kpis: [
       { code: 'FM_OUTPUT', title: 'Production Output Target (Corndog/Cheese Ball)', titleMy: 'ပျှမ်းမျှမုန့်အရေတွက်ပြီးအောင်လုပ်နိုင်ခြင်း (corndog/cheese ball)', max: 40000, pct: 70 },
@@ -54,7 +54,7 @@ export const INITIAL_EMPLOYEES = [
       { code: 'FM_QUALITY', title: 'Size Accuracy & Zero Packaging Error', titleMy: 'မုန့် size မှန်ကန်ပြီး error မရှိခြင်း/မုန့်ထုပ်အရည်အသွေးမှန်ကန်ခြင်း', max: 30000, pct: 50 }
     ]
   },
-  { id: 7, empIdCode: 'CB-007', code: 'akh', name: 'Aung Kyaw Hein', position: 'Kitchen Staff', dept: 'Outlet Kitchen', branch: 'BTT', shift: '09:00–18:00', machineCode: 'akh (ID 10)', kpay: '', paid: false, basic: 350000, noLeaveBase: 50000, onTimeBase: 50000, salesBase: 80000, otMult: 3, sunMult: 1.5, fixedOnly: false, isKitchenSheet3: true,
+  { id: 7, empIdCode: 'CB-007', code: 'akh', name: 'Aung Kyaw Hein', position: 'Kitchen Staff', dept: 'Outlet Kitchen', branch: 'BTT', shift: '09:00–18:00', machineCode: 'akh (ID 10)', kpay: '', paid: false, basic: 350000, noLeaveBase: 50000, onTimeBase: 50000, salesBase: 80000, otMult: 3, sunMult: 1.5, fixedOnly: false,
     att: { workDays: 25, late1: 0, late2: 0, lateMins: 0, leave1: 0, leave2: 0, otHours: 0, sunDays: 1 }, sales: { target: 400000, actual: 664500 }, advance: 0,
     kpis: [
       { code: 'KIT_CLEAN', title: 'Outlet & Counter Cleanliness', titleMy: 'သန့်ရှင်းမှု့ (ဆိုင်၊ ကောင်တာ၊ အသုံးအဆောင်ပစ္စည်းများ)', max: 30000, pct: 80 },
@@ -64,7 +64,7 @@ export const INITIAL_EMPLOYEES = [
       { code: 'KIT_STOCK', title: 'Daily Sales & Stock Reconciliation', titleMy: 'နေ့စဉ်အရောင်းစာရင်း နှင့် Stock စာရင်းတိကျမှု့', max: 30000, pct: 90 }
     ]
   },
-  { id: 8, empIdCode: 'CB-008', code: 'tth', name: 'Thu Thu Han', position: 'Kitchen Staff', dept: 'Outlet Kitchen', branch: 'YMG', shift: '09:00–18:00', machineCode: 'TTH (ID 8)', kpay: '', paid: false, basic: 350000, noLeaveBase: 50000, onTimeBase: 50000, salesBase: 80000, otMult: 3, sunMult: 1.5, fixedOnly: false, isKitchenSheet3: true,
+  { id: 8, empIdCode: 'CB-008', code: 'tth', name: 'Thu Thu Han', position: 'Kitchen Staff', dept: 'Outlet Kitchen', branch: 'YMG', shift: '09:00–18:00', machineCode: 'TTH (ID 8)', kpay: '', paid: false, basic: 350000, noLeaveBase: 50000, onTimeBase: 50000, salesBase: 80000, otMult: 3, sunMult: 1.5, fixedOnly: false,
     att: { workDays: 25, late1: 0, late2: 0, lateMins: 0, leave1: 0, leave2: 0, otHours: 9.75, sunDays: 1 }, sales: { target: 1200000, actual: 1872000 }, advance: 0,
     kpis: [
       { code: 'KIT_CLEAN', title: 'Outlet & Counter Cleanliness', titleMy: 'သန့်ရှင်းမှု့ (ဆိုင်၊ ကောင်တာ၊ အသုံးအဆောင်ပစ္စည်းများ)', max: 30000, pct: 80 },
@@ -74,7 +74,7 @@ export const INITIAL_EMPLOYEES = [
       { code: 'KIT_STOCK', title: 'Daily Sales & Stock Reconciliation', titleMy: 'နေ့စဉ်အရောင်းစာရင်း နှင့် Stock စာရင်းတိကျမှု့', max: 30000, pct: 75 }
     ]
   },
-  { id: 9, empIdCode: 'CB-009', code: 'etrt', name: 'Eaint Thiri Theim', position: 'Kitchen Staff', dept: 'Outlet Kitchen', branch: 'TW', shift: '08:30–17:30', machineCode: 'etrT (ID 26)', kpay: '09781981533', paid: false, basic: 350000, noLeaveBase: 50000, onTimeBase: 50000, salesBase: 80000, otMult: 2, sunMult: 1.5, fixedOnly: false, isKitchenSheet3: true,
+  { id: 9, empIdCode: 'CB-009', code: 'etrt', name: 'Eaint Thiri Theim', position: 'Kitchen Staff', dept: 'Outlet Kitchen', branch: 'TW', shift: '08:30–17:30', machineCode: 'etrT (ID 26)', kpay: '09781981533', paid: false, basic: 350000, noLeaveBase: 50000, onTimeBase: 50000, salesBase: 80000, otMult: 2, sunMult: 1.5, fixedOnly: false,
     att: { workDays: 21, late1: 0, late2: 0, lateMins: 0, leave1: 0, leave2: 0, otHours: 12.5, sunDays: 0 }, sales: { target: 3180000, actual: 7457000 }, advance: 0,
     kpis: [
       { code: 'KIT_CLEAN', title: 'Outlet & Counter Cleanliness', titleMy: 'သန့်ရှင်းမှု့ (ဆိုင်၊ ကောင်တာ၊ အသုံးအဆောင်ပစ္စည်းများ)', max: 30000, pct: 80 },
@@ -84,7 +84,7 @@ export const INITIAL_EMPLOYEES = [
       { code: 'KIT_STOCK', title: 'Daily Sales & Stock Reconciliation', titleMy: 'နေ့စဉ်အရောင်းစာရင်း နှင့် Stock စာရင်းတိကျမှု့', max: 30000, pct: 80 }
     ]
   },
-  { id: 10, empIdCode: 'CB-010', code: 'yyt', name: 'Ye Yint Thu', position: 'Kitchen Staff', dept: 'Outlet Kitchen', branch: 'MNG', shift: '08:30–17:30', machineCode: 'yyt (ID 27)', kpay: '09428935150', paid: false, basic: 350000, noLeaveBase: 50000, onTimeBase: 50000, salesBase: 80000, otMult: 2, sunMult: 1.5, fixedOnly: false, isKitchenSheet3: true,
+  { id: 10, empIdCode: 'CB-010', code: 'yyt', name: 'Ye Yint Thu', position: 'Kitchen Staff', dept: 'Outlet Kitchen', branch: 'MNG', shift: '08:30–17:30', machineCode: 'yyt (ID 27)', kpay: '09428935150', paid: false, basic: 350000, noLeaveBase: 50000, onTimeBase: 50000, salesBase: 80000, otMult: 2, sunMult: 1.5, fixedOnly: false,
     att: { workDays: 22, late1: 0, late2: 0, lateMins: 0, leave1: 0, leave2: 0, otHours: 13.5, sunDays: 2 }, sales: { target: 1200000, actual: 1589000 }, advance: 0,
     kpis: [
       { code: 'KIT_CLEAN', title: 'Outlet & Counter Cleanliness', titleMy: 'သန့်ရှင်းမှု့ (ဆိုင်၊ ကောင်တာ၊ အသုံးအဆောင်ပစ္စည်းများ)', max: 30000, pct: 80 },
@@ -94,7 +94,7 @@ export const INITIAL_EMPLOYEES = [
       { code: 'KIT_STOCK', title: 'Daily Sales & Stock Reconciliation', titleMy: 'နေ့စဉ်အရောင်းစာရင်း နှင့် Stock စာရင်းတိကျမှု့', max: 30000, pct: 50 }
     ]
   },
-  { id: 11, empIdCode: 'CB-011', code: 'nma', name: 'Nay Min Aung', position: 'Kitchen Staff', dept: 'Outlet Kitchen', branch: 'HQ', shift: '09:00–18:00', machineCode: 'nMa (ID 35)', kpay: '', paid: false, basic: 350000, noLeaveBase: 25000, onTimeBase: 25000, salesBase: 60000, otMult: 2, sunMult: 1.5, fixedOnly: false, isKitchenSheet3: true,
+  { id: 11, empIdCode: 'CB-011', code: 'nma', name: 'Nay Min Aung', position: 'Kitchen Staff', dept: 'Outlet Kitchen', branch: 'HQ', shift: '09:00–18:00', machineCode: 'nMa (ID 35)', kpay: '', paid: false, basic: 350000, noLeaveBase: 25000, onTimeBase: 25000, salesBase: 60000, otMult: 2, sunMult: 1.5, fixedOnly: false,
     att: { workDays: 22, late1: 0, late2: 0, lateMins: 0, leave1: 0, leave2: 0, otHours: 10.0333, sunDays: 2 }, sales: { target: 1600000, actual: 1822500 }, advance: 70000,
     kpis: [
       { code: 'KIT_CLEAN', title: 'Outlet & Counter Cleanliness', titleMy: 'သန့်ရှင်းမှု့ (ဆိုင်၊ ကောင်တာ၊ အသုံးအဆောင်ပစ္စည်းများ)', max: 20000, pct: 80 },
@@ -104,9 +104,9 @@ export const INITIAL_EMPLOYEES = [
       { code: 'KIT_STOCK', title: 'Daily Sales & Stock Reconciliation', titleMy: 'နေ့စဉ်အရောင်းစာရင်း နှင့် Stock စာရင်းတိကျမှု့', max: 20000, pct: 90 }
     ]
   },
-  { id: 12, empIdCode: 'CB-012', code: 'amh', name: 'Aung Myo Hein', position: 'Kitchen Staff (Fixed)', dept: 'Outlet Kitchen', branch: 'HQ', shift: '09:00–18:00', machineCode: '—', kpay: '', paid: false, basic: 700000, noLeaveBase: 0, onTimeBase: 0, salesBase: 0, otMult: 3, sunMult: 1.5, fixedOnly: true, isKitchenSheet3: false, att: { workDays: 0, late1: 0, late2: 0, lateMins: 0, leave1: 0, leave2: 0, otHours: 0, sunDays: 0 }, sales: null, advance: 0, kpis: [] },
-  { id: 13, empIdCode: 'CB-013', code: 'slpo', name: 'Shin Lae Phyu Oo', position: 'Management Support (Fixed)', dept: 'Management', branch: 'HQ', shift: '09:00–18:00', machineCode: '—', kpay: '', paid: false, basic: 500000, noLeaveBase: 0, onTimeBase: 0, salesBase: 0, otMult: 3, sunMult: 1.5, fixedOnly: true, isKitchenSheet3: false, att: { workDays: 0, late1: 0, late2: 0, lateMins: 0, leave1: 0, leave2: 0, otHours: 0, sunDays: 0 }, sales: null, advance: 0, kpis: [] },
-  { id: 14, empIdCode: 'CB-014', code: 'tpsw', name: 'Thin Phyu Sin Win', position: 'Management Support (Fixed)', dept: 'Management', branch: 'HQ', shift: '09:00–18:00', machineCode: '—', kpay: '', paid: false, basic: 700000, noLeaveBase: 0, onTimeBase: 0, salesBase: 0, otMult: 3, sunMult: 1.5, fixedOnly: true, isKitchenSheet3: false, att: { workDays: 0, late1: 0, late2: 0, lateMins: 0, leave1: 0, leave2: 0, otHours: 0, sunDays: 0 }, sales: null, advance: 0, kpis: [] }
+  { id: 12, empIdCode: 'CB-012', code: 'amh', name: 'Aung Myo Hein', position: 'Kitchen Staff (Fixed)', dept: 'Outlet Kitchen', branch: 'HQ', shift: '09:00–18:00', machineCode: '—', kpay: '', paid: false, basic: 700000, noLeaveBase: 0, onTimeBase: 0, salesBase: 0, otMult: 3, sunMult: 1.5, fixedOnly: true, att: { workDays: 0, late1: 0, late2: 0, lateMins: 0, leave1: 0, leave2: 0, otHours: 0, sunDays: 0 }, sales: null, advance: 0, kpis: [] },
+  { id: 13, empIdCode: 'CB-013', code: 'slpo', name: 'Shin Lae Phyu Oo', position: 'Management Support (Fixed)', dept: 'Management', branch: 'HQ', shift: '09:00–18:00', machineCode: '—', kpay: '', paid: false, basic: 500000, noLeaveBase: 0, onTimeBase: 0, salesBase: 0, otMult: 3, sunMult: 1.5, fixedOnly: true, att: { workDays: 0, late1: 0, late2: 0, lateMins: 0, leave1: 0, leave2: 0, otHours: 0, sunDays: 0 }, sales: null, advance: 0, kpis: [] },
+  { id: 14, empIdCode: 'CB-014', code: 'tpsw', name: 'Thin Phyu Sin Win', position: 'Management Support (Fixed)', dept: 'Management', branch: 'HQ', shift: '09:00–18:00', machineCode: '—', kpay: '', paid: false, basic: 700000, noLeaveBase: 0, onTimeBase: 0, salesBase: 0, otMult: 3, sunMult: 1.5, fixedOnly: true, att: { workDays: 0, late1: 0, late2: 0, lateMins: 0, leave1: 0, leave2: 0, otHours: 0, sunDays: 0 }, sales: null, advance: 0, kpis: [] }
 ];
 
 export const INITIAL_USERS = [
@@ -145,17 +145,9 @@ export const INITIAL_ROLE_PERMS = {
   EMPLOYEE:       { dashboard: false, simulation: false, payroll: true, inputs: false, adjustments: false, reports: false, import: false, attendance: true, employees: false, run_payroll: false, approve_payroll: false, users: false }
 };
 
-export function cloneDeep(obj) {
-  return JSON.parse(JSON.stringify(obj));
-}
-
-export function round2(n) {
-  return Math.round((Number(n || 0) + Number.EPSILON) * 100) / 100;
-}
-
-export function fmt(n) {
-  return new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(Math.round(Number(n || 0)));
-}
+export function cloneDeep(obj) { return JSON.parse(JSON.stringify(obj)); }
+export function round2(n) { return Math.round((Number(n || 0) + Number.EPSILON) * 100) / 100; }
+export function fmt(n) { return new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(Math.round(Number(n || 0))); }
 
 export function makeDraftEmployees(sourceEmps) {
   return cloneDeep(sourceEmps).map((e) => ({

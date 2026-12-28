@@ -10,7 +10,8 @@ services:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
-      - ./database/cheesy_bites_payroll_postgres.sql:/docker-entrypoint-initdb.d/001_init.sql:ro
+      - ./database/001_schema.sql:/docker-entrypoint-initdb.d/001_schema.sql:ro
+      - ./database/002_seed_cheesy_bites.sql:/docker-entrypoint-initdb.d/002_seed_cheesy_bites.sql:ro
 
 volumes:
   pgdata:

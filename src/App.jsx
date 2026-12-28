@@ -10,6 +10,8 @@ import {
   createInitialPeriods, makeDraftEmployees, calcLine, cloneDeep, fmt, round2
 } from './data/seedData';
 import PayslipModal from './components/PayslipModal';
+import AnalysisDashboard from './components/AnalysisDashboard';
+import TimesheetViewer from './components/TimesheetViewer';
 
 const STORAGE_KEY = 'cheesybites_hrm_state_v2';
 
@@ -21,6 +23,7 @@ const NAV_ITEMS = [
   { id: 'adjustments', label: 'Adjustments', icon: PlusCircle, perm: 'adjustments' },
   { id: 'reports', label: 'Reports', icon: FileBarChart2, perm: 'reports' },
   { id: 'import', label: 'Timesheet Import', icon: Upload, perm: 'import' },
+  { id: 'timesheet_viewer', label: 'Timesheet Viewer', icon: CalendarDays, perm: 'attendance' },
   { id: 'attendance', label: 'Attendance Matrix', icon: CalendarDays, perm: 'attendance' },
   { id: 'employees', label: 'Employees & Rules', icon: Users, perm: 'employees' },
   { id: 'users', label: 'Users & Permissions', icon: ShieldCheck, perm: 'users' }
@@ -367,6 +370,7 @@ export default function App() {
     });
     showToast(`Applied ${importPreview.punchCount} punches to ${activePeriod.label}`);
     setImportPreview(null);
+    setTab('timesheet_viewer');
   };
 
   const handleAddEmployee = (e) => {
@@ -511,48 +515,17 @@ export default function App() {
 
         <div className="p-4 sm:p-6 space-y-6">
           {tab === 'dashboard' && can('dashboard') && (
-            <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-                <div className="cb-card-highlight rounded-xl border p-4"><p className="text-xs font-medium text-[#38241B]/75">Net Payroll ({activePeriod.label})</p><p className="mt-1 font-mono text-2xl font-bold">{fmt(totals.net)} <span className="text-xs font-normal">MMK</span></p><p className="mt-1 text-[11px] text-[#38241B]/70">{scopedEmployees.length} staff in scope · {totals.paidCount} paid</p></div>
-                <div className="rounded-xl border border-amber-200 bg-white p-4"><p className="text-xs font-medium text-stone-500">Gross Earnings</p><p className="mt-1 font-mono text-2xl font-bold">{fmt(totals.gross)} <span className="text-xs font-normal">MMK</span></p><p className="mt-1 text-[11px] text-stone-500">Basic {fmt(totals.basic)} + Incentives {fmt(totals.incentives)}</p></div>
-                <div className="rounded-xl border border-amber-200 bg-white p-4"><p className="text-xs font-medium text-stone-500">Total OT &amp; Bonuses</p><p className="mt-1 font-mono text-2xl font-bold">{fmt(totals.ot + totals.sales + totals.kpi)} <span className="text-xs font-normal">MMK</span></p><p className="mt-1 text-[11px] text-stone-500">OT {fmt(totals.ot)} · Sales {fmt(totals.sales)} · KPI {fmt(totals.kpi)}</p></div>
-                <div className="rounded-xl border border-amber-200 bg-white p-4"><p className="text-xs font-medium text-stone-500">Total Deductions</p><p className="mt-1 font-mono text-2xl font-bold text-[#E53935]">{fmt(totals.ded)} <span className="text-xs font-normal">MMK</span></p><p className="mt-1 text-[11px] text-stone-500">Advances, late mins &amp; deductions</p></div>
-              </div>
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                <div className="lg:col-span-7 rounded-xl border border-amber-200 bg-white p-5">
-                  <h2 className="text-sm font-semibold mb-4">Net Payroll by Branch</h2>
-                  <div className="space-y-3">
-                    {branchSummary.map((b) => {
-                      const pct = totals.net > 0 ? Math.round((b.net / totals.net) * 100) : 0;
-                      return (
-                        <div key={b.branch}>
-                          <div className="flex justify-between text-xs mb-1"><span className="font-semibold">{b.branch} <span className="font-normal text-stone-500">({b.staff} staff)</span></span><span className="font-mono font-semibold">{fmt(b.net)} MMK ({pct}%)</span></div>
-                          <div className="h-2.5 w-full rounded-full bg-amber-100 overflow-hidden"><div className="h-full rounded-full bg-[#FFC928]" style={{ width: `${Math.max(4, pct)}%` }} /></div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-                <div className="lg:col-span-5 rounded-xl border border-amber-200 bg-white p-5">
-                  <h2 className="text-sm font-semibold mb-4">Earnings Composition</h2>
-                  <div className="space-y-2.5 text-xs">
-                    {[
-                      { label: 'Earned Basic Salary', val: totals.basic, color: 'bg-[#38241B]' },
-                      { label: 'KPI Skill Bonuses', val: totals.kpi, color: 'bg-[#F59E0B]' },
-                      { label: 'Overtime (Hourly + Sunday)', val: totals.ot, color: 'bg-[#FFC928]' },
-                      { label: 'Attendance Incentives', val: totals.incentives, color: 'bg-amber-300' },
-                      { label: 'Sales Over-Target Bonus', val: totals.sales, color: 'bg-emerald-500' },
-                      { label: 'Manual Additions', val: totals.adjAdd, color: 'bg-sky-500' }
-                    ].map((row) => (
-                      <div key={row.label} className="flex items-center justify-between py-1 border-b border-stone-100 last:border-0">
-                        <div className="flex items-center gap-2"><span className={`h-2.5 w-2.5 rounded-full ${row.color}`} /><span>{row.label}</span></div>
-                        <span className="font-mono font-medium">{fmt(row.val)} ({totals.gross > 0 ? ((row.val / totals.gross) * 100).toFixed(1) : '0.0'}%)</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </>
+            <AnalysisDashboard
+              activePeriod={activePeriod}
+              scopedEmployees={scopedEmployees}
+              calculatedRows={calculatedRows}
+              totals={totals}
+              branchSummary={branchSummary}
+              onNavigate={setTab}
+              onOpenPayslip={setPayslipEmp}
+              onRunPayroll={handleRunPayroll}
+              canRunPayroll={can('run_payroll')}
+            />
           )}
 
           {tab === 'simulation' && can('simulation') && (
@@ -802,6 +775,26 @@ export default function App() {
                 </div>
               )}
             </div>
+          )}
+
+                    {tab === 'timesheet_viewer' && can('attendance') && (
+            <TimesheetViewer
+              activePeriod={activePeriod}
+              scopedEmployees={scopedEmployees}
+              onNavigateImport={() => setTab('import')}
+              onTogglePunch={(empCode, day, times) => {
+                updateActivePeriod((p) => {
+                  if (!p.punches) p.punches = {};
+                  if (!p.punches[empCode]) p.punches[empCode] = {};
+                  if (times.length) p.punches[empCode][day] = times;
+                  else delete p.punches[empCode][day];
+                  const emp = p.employees.find((e) => e.code === empCode);
+                  if (emp) emp.att.workDays = Object.keys(p.punches[empCode]).length;
+                  return p;
+                });
+                showToast(times.length ? `Marked Day ${day} as COME (${times[0]})` : `Marked Day ${day} as OFF`);
+              }}
+            />
           )}
 
           {tab === 'attendance' && can('attendance') && (
